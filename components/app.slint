@@ -1,0 +1,41 @@
+import { VerticalBox, Button, LineEdit } from "std-widgets.slint";
+import { Login } from "login_windows/login.slint";
+import { Main } from "main_windows/main.slint";
+// import { User } from "structs/user.slint";
+
+export struct User {
+    id: int,
+    name: string,
+    hash: string,  
+}
+
+export component MainWindow inherits Window {
+    in-out property <bool> is_login: false;
+    in-out property <bool> visibility: true;
+    in-out property <User> user: { name: "", hash: "" };
+    callback login_request(User);
+    VerticalBox {
+        spacing: 10px;
+        padding: 20px;
+        LineEdit { placeholder-text: "Username"; 
+            edited(text) => {
+                user.name = text;
+            }
+            visible: !is_login;
+        }
+        LineEdit { placeholder-text: "Password"; 
+            edited(text) => {
+                user.hash = text;
+            }
+            visible: !is_login;
+        }
+        Button { text: "Login"; clicked => {
+                login_request(user);
+            } 
+                visible: !is_login;
+        }
+    }
+    // Исправленный синтаксис
+    // Условная логика должна быть внутри компонента
+    if is_login: Main {} 
+}
